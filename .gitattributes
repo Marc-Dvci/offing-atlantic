@@ -1,0 +1,4 @@
+* text=auto eol=lf
+docs/runtime/** -text linguist-vendored
+docs/static/vendor/** -text linguist-vendored
+docs/data/** -text linguist-generated
