@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offing: methods, tests and limits</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/sheet.css">
+</head>
+<body>
+<article id="about">
+<p class="kicker"><a href="./">Back to the map</a></p>
+<h1>Methods, tests and limits</h1>
+<p>Offing answers five questions about an area of the ocean. This site covers the North-East Atlantic, from 48° to 6° W and from 32° to 60° N, with the engine and the figures of the worldwide version. This page says how each answer is made, how it was tested, and where it should be read with care.</p>
+
+<h2>How each answer is made</h2>
+<table>
+<tr><th>Answer</th><th>Method</th><th>Data</th></tr>
+<tr><td>Species</td><td>Animal species recorded in the area, or within half a degree of it, since 1993. A species is listed when it has at least 30 records in the ocean.</td><td>OBIS and obistherm; threat categories of the IUCN Red List through OBIS</td></tr>
+<tr><td>Fishing</td><td>Hours detected from ship transponders, by year, flag, gear and month. Hours a year are the mean of the last five years.</td><td>Global Fishing Watch, version 3</td></tr>
+<tr><td>Drift</td><td>Tracks released from every 1/6 degree of sea on the first of each month, 2019 to 2021, and carried 90 days by daily currents, with a random walk for the eddies the model does not resolve. The film shows separate tracks from every 1/4 degree, for one release in each season of 2021.</td><td>Copernicus Marine GLORYS12, 1/12 degree, at 15 m and 1,062 m</td></tr>
+<tr><td>2050</td><td>A species keeps the range between the 5th and 95th percentile of annual-mean temperature at its records, on the sea floor or at the depth where it is recorded. An area keeps the range that covered 80% of it in the five years before it was designated, or in 1993 to 1997. The change between 2005–2014 and 2045–2054 in each climate model is added to the observed sea.</td><td>GLORYS12 temperature; six CMIP6 climate models, two emission scenarios</td></tr>
+<tr><td>States</td><td>States whose waters lie in the area or within two degrees of it, whose boats make at least 1% of the fishing, or whose waters exchange at least 1% of the drifting life over 90 days.</td><td>Marine Regions; Global Fishing Watch; the drift above</td></tr>
+<tr><td>A better boundary</td><td>Each cell of sea is worth the share of climate models that keep it suitable in 2045–2054, minus a penalty for the fishing it holds. The area grows from its edge by blocks of sea, the best first. It stays in one piece, drops strips too thin to manage, and never enters national waters or an area that OSPAR already protects.</td><td>All of the above</td></tr>
+</table>
+
+<h2>How it was tested</h2>
+<p>Each test was written down before its data were opened, and every result is shown here, passed or failed. Drift was compared with the real paths of drifting buoys near the surface and of deep floats near 1,000 m. Temperature ranges were learned on records of 1993 to 2007 and tried on those of 2010 to 2025.</p>
+<div id="tests"><p>Reading the results…</p></div>
+
+<h2>Limits</h2>
+<ul>
+<li>Temperature is only one of the conditions a species needs. Food, oxygen and fishing also decide where it lives.</li>
+<li>Drifting life is taken as passive: it neither swims nor dies on the way.</li>
+<li>Records follow where ships have sampled. A short list of species can mean few surveys.</li>
+<li>Boats without a transponder are not counted. Better reception from 2022 explains a large part of the rise in fishing between 2021 and 2023.</li>
+<li>Climate models disagree, so a figure for 2050 always comes with the range of the six models.</li>
+<li>Sides of an area are straight in longitude and latitude, as on the map. Sizes measured along great circles can differ a little: for the largest area of OSPAR, by 1%.</li>
+</ul>
+
+<h2>What stays private</h2>
+<p>Answers are computed in your browser: an area you draw never leaves it, and there are no accounts. Saved areas stay in your browser too. A link carries its area in its own text, after the # sign, which browsers do not send.</p>
+
+<h2>Sources and licences</h2>
+<p>Copernicus Marine Service GLORYS12 (GLOBAL_MULTIYEAR_PHY_001_030). OBIS and obistherm (CC BY-NC 4.0). Global Fishing Watch (CC BY-NC 4.0). EMODnet Human Activities, protected areas (CC BY 4.0). Marine Regions (CC BY 4.0). CMIP6 through Pangeo (CC BY 4.0). Areas described under the Convention on Biological Diversity. Common names from Wikipedia, Wikidata and WoRMS. GEBCO basemap. Drift follows the scheme of OpenDrift (Dagestad et al., 2018, Geoscientific Model Development 11, 1405–1420).</p>
+<p class="src">Generated using the EDITO service of the European Union.</p>
+</article>
+<script src="static/about.js"></script>
+</body>
+</html>

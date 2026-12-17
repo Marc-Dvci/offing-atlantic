@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offing: test a high-seas protected area against the moving ocean</title>
+<meta name="description" content="Draw a protected area in the North-East Atlantic, or move the boundary of an existing one, and see what it holds, who fishes there, where its young drift, and what remains of it in 2050.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offing: test a high-seas protected area against the moving ocean">
+<meta property="og:description" content="Draw a protected area in the North-East Atlantic, or move the boundary of an existing one, and see what it holds, who fishes there, where its young drift, and what remains of it in 2050.">
+<meta property="og:url" content="https://marc-dvci.github.io/offing-atlantic/">
+<meta property="og:image" content="https://marc-dvci.github.io/offing-atlantic/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="static/main.css">
+</head>
+<body>
+<main id="map" aria-label="Map of the ocean"></main>
+
+<aside id="panel">
+  <header>
+    <h1>Offing</h1>
+    <p class="lede" id="lede">Draw a protected area in the North-East Atlantic and see what it holds, who fishes there, where its
+      young drift, and whether it still holds its species in 2050.</p>
+    <p class="note" id="cover">This page covers the sea inside the dashed line, with the eight areas OSPAR protects on the high seas. The worldwide version is made for the
+      European Digital Twin Ocean (EDITO).</p>
+  </header>
+
+  <section id="pick">
+    <div class="actions">
+      <button id="draw" class="primary">Draw an area</button>
+      <label class="link" id="file-label" tabindex="0">Open a GeoJSON file<input type="file" id="file" accept=".json,.geojson" hidden></label>
+      <button id="type" class="link" aria-expanded="false" aria-controls="corners">Type its corners</button>
+    </div>
+    <form id="corners" hidden>
+      <label for="corner-text">One corner per line, latitude then longitude</label>
+      <textarea id="corner-text" rows="5" spellcheck="false" placeholder="45.5 -30&#10;45&#176;30'N 25&#176;W&#10;50 N 25 W"></textarea>
+      <button class="primary" type="submit">Test this area</button>
+    </form>
+    <button id="compare-open" class="link" hidden></button>
+    <div id="area-list"></div>
+  </section>
+
+  <section id="answer" hidden>
+    <button data-back class="link">All areas</button>
+    <p class="kicker" id="area-kind"></p>
+    <h2 id="area-name"></h2>
+    <p class="meta" id="area-meta"></p>
+    <div class="actions">
+      <button id="move" class="primary">Move the boundary</button>
+      <button id="better" class="link">Suggest a better one</button>
+      <button id="sheet" class="link">Evidence sheet</button>
+      <button id="save" class="link">Save to compare</button>
+      <button id="share" class="link">Copy link</button>
+      <button id="undo" class="link" hidden>Back to the original</button>
+    </div>
+    <p id="whatif" class="whatif" hidden></p>
+    <div id="tool" hidden></div>
+    <nav id="tabs" role="tablist">
+      <button data-tab="summary" role="tab">Summary</button>
+      <button data-tab="holds" role="tab">Species</button>
+      <button data-tab="fishing" role="tab">Fishing</button>
+      <button data-tab="drift" role="tab">Drift</button>
+      <button data-tab="future" role="tab">2050</button>
+      <button data-tab="states" role="tab">States</button>
+    </nav>
+    <div id="tab"></div>
+  </section>
+
+  <section id="compare" hidden>
+    <button data-back class="link">All areas</button>
+    <h2>Side by side</h2>
+    <div id="compare-body"></div>
+  </section>
+
+  <footer>
+    <p>Currents and temperature: Copernicus Marine GLORYS12. Species: OBIS and obistherm. Fishing: Global
+      Fishing Watch. Climate: CMIP6. Zones: Marine Regions. Basemap: GEBCO.</p>
+    <p><a class="link" href="about.html" target="_blank" rel="noopener">Methods, tests and limits</a> &nbsp; <a class="link" href="https://github.com/Marc-Dvci/offing-atlantic" target="_blank" rel="noopener">Source code</a></p>
+    <p class="credit">Generated using the EDITO service of the European Union.</p>
+  </footer>
+</aside>
+
+<div id="hint" role="status" hidden></div>
+<div id="editbar" hidden>
+  <button id="done" class="primary">Test this boundary</button>
+  <button id="cancel" class="link">Cancel</button>
+</div>
+<div id="timeline" hidden>
+  <button id="play" aria-label="Play the years">Play</button>
+  <input type="range" id="year" min="0" step="1" aria-label="Year">
+  <output id="year-label"></output>
+  <div class="seg" id="scen">
+    <button data-v="ssp245" class="on" title="SSP2-4.5">Middle emissions</button>
+    <button data-v="ssp585" title="SSP5-8.5">Very high emissions</button>
+  </div>
+</div>
+<div id="playbar" hidden>
+  <button id="watch">Watch it drift</button>
+  <input type="range" id="day" min="0" max="90" step="1" value="0" aria-label="Day since release">
+  <output id="day-label"></output>
+</div>
+<div id="legend" hidden></div>
+
+<script src="static/vendor/maplibre-gl.js"></script>
+<script src="static/field.js"></script>
+<script src="static/draw.js"></script>
+<script src="static/drifters.js"></script>
+<script src="static/corners.js"></script>
+<script src="static/local.js"></script>
+<script src="static/main.js"></script>
+</body>
+</html>
